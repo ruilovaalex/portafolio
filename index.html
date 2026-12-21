@@ -66,6 +66,8 @@
   .contact{display:grid;gap:10px;margin-top:4px}
   .contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px solid var(--ink);padding:14px 16px;border-radius:2px;font-weight:700;font-size:15px;word-break:break-all}
   .contact a:hover{background:var(--ink);color:var(--paper)} .contact a span{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}
+  #loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.55);transition:opacity .4s}
+  #loading.done{opacity:0;pointer-events:none}
   @media (max-width:700px){ .brand{top:26px} .about-btn{padding:10px 12px;font-size:11px} }
   @media (max-width:700px){ h1{top:30%;font-size:clamp(26px,8.2vw,60px)} .brand{font-size:11px} }
 </style>
@@ -73,6 +75,7 @@
 <body>
 <main class="stage">
   <div class="glow" aria-hidden="true"></div>
+  <div id="loading" role="status">Cargando portafolio…</div>
   <div class="brand"><i></i>Alexander Ruilova</div>
   <button class="about-btn" id="aboutBtn" aria-haspopup="dialog" aria-controls="about">Sobre mí</button>
   <div class="scrim" id="scrim"></div>
@@ -248,7 +251,7 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
 (async function init(){
   await Promise.all(PROJECTS.map(async p => { p.img = await loadImg(p.shot); }));
   const covers = await Promise.all(PROJECTS.map(makeCover));
-  buildFallback(covers);
+  buildFallback(covers); document.getElementById("loading").classList.add("done");
   if(!hasWebGL()){ document.body.classList.add('nogl'); canvas.hidden=true; return; }
 
   const N = PROJECTS.length, W=2.38, H=1.5771, HALF=W/2;
