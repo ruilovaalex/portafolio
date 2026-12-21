@@ -140,7 +140,7 @@ const PROJECTS = [
 /* ───────────── Portadas (canvas 2D) ───────────── */
 const TW = 1600, TH = Math.round(1600 * 1.5771 / 2.38), K = TW/1280;
 const F = '"Helvetica Neue",Helvetica,Arial,sans-serif';
-const loadImg = src => new Promise(res => { if(!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+const loadImg = src => new Promise(res => { if(!src) return res(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 const rr = (c,x,y,w,h,r)=>{ c.beginPath(); c.roundRect(x,y,w,h,Math.min(r,4*K)); };   // esquinas casi rectas
 function coverFit(c,img,x,y,w,h){ const s = Math.max(w/img.width, h/img.height), iw=img.width*s, ih=img.height*s; c.drawImage(img, x+(w-iw)/2, y, iw, ih); }
 function mix(a,b,t){ const pa=parseInt(a.slice(1),16), pb=parseInt(b.slice(1),16); const ch=s=>Math.round(((pa>>s)&255)*(1-t)+((pb>>s)&255)*t);
@@ -227,7 +227,7 @@ async function makeCover(p){
 
 function buildFallback(covers){
   const ul = document.getElementById('fbList');
-  PROJECTS.forEach((p,i)=>{ const li=document.createElement('li'); const im=new Image(); im.src=covers[i].toDataURL('image/jpeg',.85); im.alt=`${p.name}: ${p.category}. ${p.description}`;
+  PROJECTS.forEach((p,i)=>{ const li=document.createElement('li'); const im=new Image(); try{ im.src=covers[i].toDataURL("image/jpeg",.85); }catch(_){ im.src=p.shot||""; } im.alt=`${p.name}: ${p.category}. ${p.description}`;
     const a=document.createElement('a'); a.href=p.url; a.target='_blank'; a.rel='noopener'; a.append(im);
     const t=document.createElement('p'); t.textContent=`${p.name} — ${p.category}`; li.append(a,t); ul.append(li); });
 }
@@ -251,7 +251,8 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
 (async function init(){
   await Promise.all(PROJECTS.map(async p => { p.img = await loadImg(p.shot); }));
   const covers = await Promise.all(PROJECTS.map(makeCover));
-  buildFallback(covers); document.getElementById("loading").classList.add("done");
+  document.getElementById("loading").classList.add("done");
+  try{ buildFallback(covers); }catch(e){ console.warn("fallback", e); }
   if(!hasWebGL()){ document.body.classList.add('nogl'); canvas.hidden=true; return; }
 
   const N = PROJECTS.length, W=2.38, H=1.5771, HALF=W/2;
