@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alexander Ruilova — Portafolio</title>
 <meta name="description" content="Portafolio de Alexander Ruilova: apps, juegos y sistemas web.">
+<link rel="canonical" href="https://ruilovaalex.github.io/portafolio/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3ede1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:title" content="Alexander Ruilova — Portafolio">
+<meta property="og:description" content="Apps, juegos y sistemas web.">
+<meta property="og:url" content="https://ruilovaalex.github.io/portafolio/">
+<meta property="og:image" content="https://ruilovaalex.github.io/portafolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carrete de proyectos de Alexander Ruilova">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{ --ink:#0b0b0b; --paper:#f3ede1; --accent:#4cc0ff; }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -36,19 +49,22 @@
     width:min(760px,90vw);text-align:center;pointer-events:none;transition:opacity .28s ease, transform .28s ease}
   .caption.swap{opacity:0;transform:translate(-50%,6px)}
   .caption b{display:block;font-size:clamp(17px,2vw,22px);letter-spacing:.02em;font-weight:800}
-  .caption i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.5);margin:4px 0 8px}
+  .caption i{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.72);margin:4px 0 8px}
   .caption span{display:block;font-size:clamp(13px,1.2vw,15px);line-height:1.45;color:rgba(11,11,11,.75)}
+  .caption a{display:inline-block;margin-top:12px;padding:11px 16px;pointer-events:auto;text-decoration:none;font-size:12px;line-height:1;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-radius:2px}
+  .caption a:hover{background:#2a2a2a} .caption a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .caption a[hidden]{display:none}
   .hint{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;
-    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.45);pointer-events:none;white-space:nowrap}
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.72);pointer-events:none;white-space:nowrap}
   body.gallery .hint{display:none}
   .fallback{display:none;position:absolute;inset:0;z-index:5;overflow:auto;padding:min(8vw,64px);background:var(--paper)}
   .fallback h2{font-size:clamp(28px,6vw,64px);letter-spacing:-.05em;line-height:.95;margin-bottom:28px}
   .fallback ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
   .fallback img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
   .fallback p{margin-top:8px;font-size:14px;color:#333}
-  body.nogl .fallback{display:block}
+  body.nogl .fallback{display:block} body.nogl #loading{display:none}
   body.nogl{overflow:auto}
-  .about-btn{position:absolute;top:max(20px,env(safe-area-inset-top));right:clamp(20px,3.4vw,52px);z-index:6;font:700 12px/1 inherit;font-family:inherit;
+  .about-btn{position:absolute;top:max(20px,env(safe-area-inset-top));right:clamp(20px,3.4vw,52px);z-index:6;font-family:inherit;font-weight:700;font-size:12px;line-height:1;
     letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:0;border-radius:2px;padding:12px 16px;cursor:pointer}
   .about-btn:hover{background:#2a2a2a} .about-btn:focus-visible,.about-x:focus-visible,.about a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .scrim{position:fixed;inset:0;background:rgba(20,14,4,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:7}
@@ -57,7 +73,7 @@
     background-image:radial-gradient(circle at 3px 3px, rgba(60,45,20,.12) .7px, transparent 1.1px);background-size:6px 6px}
   body.about-open .about{transform:none} body.about-open .scrim{opacity:1;pointer-events:auto}
   .about-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border:1px solid rgba(11,11,11,.25);background:transparent;border-radius:2px;font-size:20px;cursor:pointer;color:inherit}
-  .about small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.5);margin:26px 0 10px}
+  .about small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.72);margin:26px 0 10px}
   .about h2{font-size:clamp(34px,5vw,48px);letter-spacing:-.05em;line-height:.95;margin-top:10px}
   .about p{font-size:15px;line-height:1.55;color:rgba(11,11,11,.8)}
   .about ul{list-style:none;display:grid;gap:8px}
@@ -65,12 +81,15 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px} .chips span{font-size:12px;font-weight:700;border:1px solid rgba(11,11,11,.3);padding:5px 9px;border-radius:2px}
   .contact{display:grid;gap:10px;margin-top:4px}
   .contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:1px solid var(--ink);padding:14px 16px;border-radius:2px;font-weight:700;font-size:15px;word-break:break-all}
-  .contact a:hover{background:var(--ink);color:var(--paper)} .contact a span{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}
-  #loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.55);transition:opacity .4s}
+  .contact a:hover{background:var(--ink);color:var(--paper)} .contact a span{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+  #loading{white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(11,11,11,.72);transition:opacity .4s}
   #loading.done{opacity:0;pointer-events:none}
   @media (max-width:700px){ .brand{top:26px} .about-btn{padding:10px 12px;font-size:11px} }
-  @media (max-width:700px){ h1{top:30%;font-size:clamp(26px,8.2vw,60px)} .brand{font-size:11px} }
+  @media (max-width:700px){ h1{top:30%;font-size:clamp(26px,8.2vw,60px)} .brand{font-size:11px} .hint{letter-spacing:.1em} }
+  @media (max-height:500px){ .caption{bottom:14px} .caption span,.hint{display:none} .caption i{margin-bottom:0} .caption a{margin-top:8px;padding:9px 14px} }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important} }
 </style>
+<noscript><style>.fallback{display:block} #loading,.about-btn{display:none}</style></noscript>
 </head>
 <body>
 <main class="stage">
@@ -101,21 +120,27 @@
     </div>
   </aside>
   <h1 aria-label="Buen trabajo. Perspectivas distintas."><span>Buen trabajo.</span><span>Perspectivas distintas.</span></h1>
-  <canvas id="gl" tabindex="0" role="img" aria-label="Carrete de proyectos"></canvas>
-  <div class="caption" id="caption" aria-hidden="true"><b></b><i></i><span></span></div>
+  <canvas id="gl" tabindex="0" role="application" aria-roledescription="carrete" aria-label="Carrete de proyectos. Usa las flechas para navegar."></canvas>
+  <div class="caption" id="caption" aria-live="polite"><b></b><i></i><span></span><a target="_blank" rel="noopener" hidden>Ver proyecto</a></div>
   <p class="hint">Desplaza o arrastra para explorar</p>
   <section class="fallback" id="fallback" aria-label="Proyectos de Alexander Ruilova">
     <h2>Alexander Ruilova</h2><ul id="fbList"></ul>
+    <noscript><ul>
+      <li><a href="https://github.com/ruilovaalex/g-ame">G-AME</a> — App Android + receptor Windows</li>
+      <li><a href="https://ruilovaalex.github.io/crack-fc/">CRACK FC</a> — Videojuego de fútbol multijugador</li>
+      <li><a href="https://github.com/ruilovaalex/solar-monitor-fronted">SOLAR MONITOR</a> — Plataforma IoT fotovoltaica</li>
+      <li>AXDRAW — App Android de dibujo</li>
+      <li><a href="https://github.com/ruilovaalex/Caces">CACES</a> — Sistema web de acreditación</li>
+      <li><a href="https://github.com/ruilovaalex/gestor-inventario-ventas">STOCKLY</a> — Inventario, compras y ventas</li>
+      <li>Contacto: <a href="https://wa.me/593969322512">WhatsApp</a> · <a href="mailto:Alexanderruilova81@gmail.com">Correo</a></li>
+    </ul></noscript>
   </section>
 </main>
 
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <script type="module">
-import * as THREE from 'three';
-
 /* ───────────── DATOS EDITABLES ─────────────
    cover: (opcional) URL de una portada completa. Si falta, se dibuja una con `shot`/`mock`, `bg`, `ink`, `accent`.
-   url: destino del proyecto (el carrete no abre nada al hacer clic; se usa en el respaldo accesible). */
+   url: destino del botón «Ver proyecto»; con null no se muestra el botón. */
 const PROJECTS = [
   { name:'G-AME', category:'App Android + receptor Windows', description:'Tu celular como control de Xbox, PlayStation o mouse y teclado para jugar en PC por Wi-Fi.',
     cover:null, shot:'img/g-ame.png', bg:'#0a2a66', bg2:'#04112e', ink:'#f2f7ff', accent:'#4cc0ff', tag:'Tu celular es el control de tu PC', nav:['Instalar','Usar','Versiones'], dark:true, tech:['Android','C# .NET','UDP'],
@@ -125,10 +150,10 @@ const PROJECTS = [
     url:'https://ruilovaalex.github.io/crack-fc/' },
   { name:'SOLAR MONITOR', category:'Plataforma IoT fotovoltaica', description:'Dashboard con API Express, Prisma y PostgreSQL que recibe datos de ESP32 y Raspberry Pi.',
     cover:null, shot:'img/solar.png', bg:'#e6f4ec', bg2:'#c9e8d7', ink:'#0c2a1c', accent:'#0f9d6a', tag:'Generación, consumo e históricos', nav:['Dashboard','Dispositivos','Monitoreo'], dark:false, tech:['React','Express','PostgreSQL'],
-    url:'#' },
+    url:'https://github.com/ruilovaalex/solar-monitor-fronted' },
   { name:'AXDRAW', category:'App Android de dibujo', description:'Dibuja y calca fotos con capas, anima por poses y usa el celular como tableta para la PC.',
     cover:null, shot:null, mock:'brush', bg:'#fbe3ec', bg2:'#f4c3d6', ink:'#2a0f1c', accent:'#e0457b', tag:'Dibujar, calcar y animar', nav:['Capas','Animar','Tableta'], dark:false, tech:['Android','Java','Sin internet'],
-    url:'#' },
+    url:null },
   { name:'CACES', category:'Sistema web de acreditación', description:'React, NestJS y PostgreSQL para organizar 266 evidencias institucionales por criterio e indicador.',
     cover:null, shot:'img/caces.jpg', mock:'caces', bg:'#e9edfa', bg2:'#ccd6f5', ink:'#0e1a40', accent:'#3a5bd9', tag:'Evidencias claras, acreditación a tiempo', nav:['Criterios','Evidencias','Visita'], dark:false, tech:['React','NestJS','Prisma'],
     url:'https://github.com/ruilovaalex/Caces' },
@@ -138,10 +163,10 @@ const PROJECTS = [
 ];
 
 /* ───────────── Portadas (canvas 2D) ───────────── */
-const TW = 1600, TH = Math.round(1600 * 1.5771 / 2.38), K = TW/1280;
+const TW = Math.min(innerWidth,innerHeight) < 700 ? 1100 : 1600, TH = Math.round(TW * 1.5771 / 2.38), K = TW/1280;
 const F = '"Helvetica Neue",Helvetica,Arial,sans-serif';
 const loadImg = src => new Promise(res => { if(!src) return res(null); const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-const rr = (c,x,y,w,h,r)=>{ c.beginPath(); c.roundRect(x,y,w,h,Math.min(r,4*K)); };   // esquinas casi rectas
+const rr = (c,x,y,w,h,r)=>{ c.beginPath(); if(c.roundRect) c.roundRect(x,y,w,h,Math.min(r,4*K)); else c.rect(x,y,w,h); };   // esquinas casi rectas
 function coverFit(c,img,x,y,w,h){ const s = Math.max(w/img.width, h/img.height), iw=img.width*s, ih=img.height*s; c.drawImage(img, x+(w-iw)/2, y, iw, ih); }
 function mix(a,b,t){ const pa=parseInt(a.slice(1),16), pb=parseInt(b.slice(1),16); const ch=s=>Math.round(((pa>>s)&255)*(1-t)+((pb>>s)&255)*t);
   return `rgb(${ch(16)},${ch(8)},${ch(0)})`; }
@@ -225,11 +250,14 @@ async function makeCover(p){
   return cv;
 }
 
-function buildFallback(covers){
-  const ul = document.getElementById('fbList');
-  PROJECTS.forEach((p,i)=>{ const li=document.createElement('li'); const im=new Image(); try{ im.src=covers[i].toDataURL("image/jpeg",.85); }catch(_){ im.src=p.shot||""; } im.alt=`${p.name}: ${p.category}. ${p.description}`;
-    const a=document.createElement('a'); a.href=p.url; a.target='_blank'; a.rel='noopener'; a.append(im);
-    const t=document.createElement('p'); t.textContent=`${p.name} — ${p.category}`; li.append(a,t); ul.append(li); });
+function showFallback(covers=[]){
+  document.body.classList.add('nogl'); document.getElementById('gl').hidden = true;
+  const ul = document.getElementById('fbList'); ul.textContent = '';
+  PROJECTS.forEach((p,i)=>{ const li=document.createElement('li'); let src=p.shot;
+    try{ if(covers[i]) src=covers[i].toDataURL('image/jpeg',.85); }catch(_){}
+    const box=document.createElement(p.url?'a':'div'); if(p.url){ box.href=p.url; box.target='_blank'; box.rel='noopener'; }
+    if(src){ const im=new Image(); im.src=src; im.alt=`${p.name}: ${p.category}. ${p.description}`; box.append(im); }
+    const t=document.createElement('p'); t.textContent=`${p.name} — ${p.category}`; box.append(t); li.append(box); ul.append(li); });
 }
 
 /* ───────────── Escena ───────────── */
@@ -240,7 +268,8 @@ const canvas = document.getElementById('gl');
 
 /* Panel «Sobre mí» */
 { const body=document.body, panel=document.getElementById('about'), btn=document.getElementById('aboutBtn');
-  const setOpen = o => { body.classList.toggle('about-open', o); panel.inert = !o; panel.setAttribute('aria-hidden', String(!o));
+  const behind=document.querySelectorAll('.stage > :not(.about):not(.scrim)');
+  const setOpen = o => { body.classList.toggle('about-open', o); panel.inert = !o; panel.setAttribute('aria-hidden', String(!o)); behind.forEach(el=>{ el.inert = o; });
     if(o) document.getElementById('aboutX').focus(); else btn.focus(); };
   btn.addEventListener('click', ()=>setOpen(true));
   document.getElementById('aboutX').addEventListener('click', ()=>setOpen(false));
@@ -248,17 +277,15 @@ const canvas = document.getElementById('gl');
   addEventListener('keydown', e=>{ if(e.key==='Escape' && body.classList.contains('about-open')) setOpen(false); }); }
 function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.getContext('webgl2')||t.getContext('webgl')); }catch(e){ return false; } }
 
-(async function init(){
+let covers;
+async function init(){
   await Promise.all(PROJECTS.map(async p => { p.img = await loadImg(p.shot); }));
-  const covers = await Promise.all(PROJECTS.map(makeCover));
-  document.getElementById("loading").classList.add("done");
-  try{ buildFallback(covers); }catch(e){ console.warn("fallback", e); }
-  if(!hasWebGL()){ document.body.classList.add('nogl'); canvas.hidden=true; return; }
+  covers = await Promise.all(PROJECTS.map(makeCover));
+  if(!hasWebGL()) return showFallback(covers);
+  const THREE = await import('./vendor/three.min.js');
 
   const N = PROJECTS.length, W=2.38, H=1.5771, HALF=W/2;
-  let renderer;
-  try{ renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'high-performance'}); }
-  catch(e){ document.body.classList.add('nogl'); canvas.hidden=true; return; }
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'high-performance'});
   renderer.setClearColor(0x000000,0); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(65.7, 1, .1, 40); camera.position.z = 8.1;
@@ -312,7 +339,7 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
     const visH = 2*Math.tan(THREE.MathUtils.degToRad(65.7/2))*8.1, visW = visH*camera.aspect;
     const frac = vw < 700 ? .77 : .37; trackD = 2.6;
     scale = frac*visW/W * (8.1-(trackD-.28))/8.1;
-    pitch = .52*scale; trackR = visW*(vw<700 ? .42 : .44); yShift = vw<700 ? -.2*scale : .12*scale;
+    pitch = .52*scale; trackR = visW*(vw<700 ? .42 : .44); yShift = vw<700 ? (vh<640 ? .12 : -.2)*scale : (vh<680 ? .34 : .12)*scale;
   }
   addEventListener('resize', resize); resize();
 
@@ -321,10 +348,10 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
   const root = document.documentElement, cap = document.getElementById('caption'); let capIdx=-1, capT=0;
   function showCaption(i){ if(i===capIdx) return; const first = capIdx<0; capIdx=i; const p=PROJECTS[i];
     root.style.setProperty('--accent', p.accent);
-    const set=()=>{ cap.children[0].textContent=p.name; cap.children[1].textContent=p.category; cap.children[2].textContent=p.description; cap.classList.remove('swap'); };
+    const set=()=>{ cap.children[0].textContent=p.name; cap.children[1].textContent=p.category; cap.children[2].textContent=p.description;
+      const a=cap.children[3]; a.hidden=!p.url; if(p.url){ a.href=p.url; a.setAttribute('aria-label', `Ver proyecto ${p.name}`); } else a.removeAttribute('href'); cap.classList.remove('swap'); };
     clearTimeout(capT); if(first||reduced.matches) set(); else { cap.classList.add('swap'); capT=setTimeout(set,200); } }
-  function describe(){ const i = mod(Math.round(target),N), p=PROJECTS[i]; showCaption(i);
-    canvas.setAttribute('aria-label', `Proyecto ${i+1} de ${N}: ${p.name}, ${p.category}. ${p.description} Usa las flechas para navegar.`); }
+  function describe(){ showCaption(mod(Math.round(target),N)); }
   describe();
 
   const ease = t => 1-Math.pow(1-t,3);
@@ -344,7 +371,8 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
     });
   }
 
-  let raf=0, running=false, last=0, active=true, onscreen=true, hiddenDoc=document.hidden, time=0;
+  let raf=0, running=false, last=0, active=true, onscreen=true, hiddenDoc=document.hidden, time=0, idle=0, resting=false;
+  const REST = 5;   // segundos quieto antes de dejar de dibujar
   function frame(now){
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now-last)/1000); last = now; time += dt;
@@ -353,43 +381,49 @@ function hasWebGL(){ try{ const t=document.createElement('canvas'); return !!(t.
     if(reduced.matches) phase = target; else phase += (target-phase)*(1-Math.exp(-13*dt));
     vel = dt>0 ? (phase-lastPhase)/dt : 0; lastPhase = phase;
     meshes.forEach(m=>m.material.uniforms.uTime.value = reduced.matches?0:time);
+    const still = intro>=1 && !dragging && Math.abs(target-phase)<.0005 && !(GALLERY && !reduced.matches);
+    idle = still ? idle+dt : 0;
     layout(dt); renderer.render(scene,camera);
+    if(idle > (reduced.matches ? .5 : REST)){ resting=true; update(); }
   }
-  function update(){ const should = active && onscreen && !hiddenDoc;
+  function wake(){ idle=0; resting=false; update(); }
+  function update(){ const should = active && onscreen && !hiddenDoc && !resting;
     if(should && !running){ running=true; last=performance.now(); raf=requestAnimationFrame(frame); }
     else if(!should && running){ running=false; cancelAnimationFrame(raf); } }
-  document.addEventListener('visibilitychange', ()=>{ hiddenDoc=document.hidden; update(); });
+  document.addEventListener('visibilitychange', ()=>{ hiddenDoc=document.hidden; wake(); });
+  addEventListener('resize', wake); canvas.addEventListener('webglcontextrestored', wake);
   const io = new IntersectionObserver(es=>{ onscreen = es[es.length-1].isIntersecting; update(); }); io.observe(canvas);
 
   function onMsg(e){ if(e.origin !== location.origin || e.source !== parent) return;
-    if(e.data && e.data.type==='active'){ active = !!e.data.active; update(); } }
+    if(e.data && e.data.type==='active'){ active = !!e.data.active; wake(); } }
   addEventListener('message', onMsg);
   if(parent !== window) parent.postMessage({type:'website-ready'}, location.origin);
   const ping = GALLERY && parent!==window ? setInterval(()=>{ if(active) parent.postMessage({type:'still-active'}, location.origin); }, 2000) : 0;
 
-  let settleT=0; const snap = ()=>{ target = Math.round(target); describe(); };
-  const go = n => { target = Math.round(target)+n; describe(); };
+  let settleT=0; const snap = ()=>{ target = Math.round(target); describe(); wake(); };
+  const go = n => { target = Math.round(target)+n; describe(); wake(); };
   canvas.addEventListener('wheel', e=>{ e.preventDefault();
     const d = Math.max(-120, Math.min(120, Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX));
-    target += d*.0028; clearTimeout(settleT); settleT = setTimeout(snap, 140); }, {passive:false});
+    target += d*.0028; wake(); clearTimeout(settleT); settleT = setTimeout(snap, 140); }, {passive:false});
   let dragging=false, sx=0, sy=0, base=0, pid=null;
-  canvas.addEventListener('pointerdown', e=>{ dragging=true; pid=e.pointerId; sx=e.clientX; sy=e.clientY; base=target; try{canvas.setPointerCapture(pid);}catch(_){} canvas.classList.add('drag'); });
+  canvas.addEventListener('pointerdown', e=>{ dragging=true; wake(); pid=e.pointerId; sx=e.clientX; sy=e.clientY; base=target; try{canvas.setPointerCapture(pid);}catch(_){} canvas.classList.add('drag'); });
   canvas.addEventListener('pointermove', e=>{ if(!dragging) return; const k = Math.max(vw*.32, 260); target = base + ((sx-e.clientX) + (e.clientY-sy))/k; });
   const end = ()=>{ if(!dragging) return; dragging=false; canvas.classList.remove('drag'); try{canvas.releasePointerCapture(pid);}catch(_){} pid=null; snap(); };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); canvas.addEventListener('lostpointercapture', end);
-  canvas.addEventListener('keydown', e=>{
+  addEventListener('keydown', e=>{ if(e.altKey||e.ctrlKey||e.metaKey||document.body.classList.contains('about-open')) return;
     if(e.key==='ArrowRight'||e.key==='ArrowDown'){ go(1); e.preventDefault(); }
     else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ go(-1); e.preventDefault(); }
-    else if(e.key==='Home'){ target = 0; describe(); e.preventDefault(); } });
-  canvas.focus({preventScroll:true});
-  reduced.addEventListener('change', ()=>{ if(reduced.matches){ phase=target; intro=1; } });
+    else if(e.key==='Home'){ target = 0; describe(); wake(); e.preventDefault(); } });
+  reduced.addEventListener('change', ()=>{ if(reduced.matches){ phase=target; intro=1; } wake(); });
   update();
 
   window.__destroyReel = ()=>{ cancelAnimationFrame(raf); running=false; io.disconnect(); clearInterval(ping);
     removeEventListener('message', onMsg); removeEventListener('resize', resize);
     meshes.forEach(m=>{ m.material.uniforms.uMap.value.dispose(); m.material.dispose(); m.userData.sh.material.dispose(); }); geo.dispose(); shGeo.dispose(); shMat.dispose(); renderer.dispose(); };
-  addEventListener('pagehide', ()=>window.__destroyReel && window.__destroyReel(), {once:true});
-})();
+  addEventListener('pagehide', e=>{ if(!e.persisted) window.__destroyReel(); });
+  document.getElementById('loading').classList.add('done');
+}
+init().catch(e=>{ console.warn('Se muestra la lista simple:', e); showFallback(covers); });
 </script>
 </body>
 </html>
